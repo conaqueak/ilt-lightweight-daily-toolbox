@@ -1,0 +1,99 @@
+<template>
+    <div id="component-main">
+        <el-container class="container">
+            <el-aside width="200px">
+                <NavigationView />
+            </el-aside>
+            <el-container class="page-right-side">
+                <el-footer class="footer">© 2023 IcedLemonTea. All Rights Reserved.</el-footer>
+            </el-container>
+        </el-container>
+    </div>
+</template>
+
+<script>
+import axios from 'axios';
+
+export default {
+    components: {
+    },
+    data() {
+        return {
+            account: '',
+            newsList: []
+        };
+    },
+    methods: {
+        goBack() {
+            console.log('go back');
+        }
+    },
+    beforeMount() {
+        (async () => {
+            await axios.get('../../data.json').then(response => { this.newsList = response.data; });
+        })();
+    }
+}
+</script>
+
+<style  scoped>
+#component-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    overflow: auto;
+}
+
+.container {
+    height: 100%;
+    max-height: 100vh;
+}
+
+/* .page-right-side {
+    overflow-y: scroll;
+} */
+
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-title {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.news-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3rem;
+}
+
+.news-list li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 850px;
+    height: 200px;
+}
+
+.news-list li:not(:first-child) {
+    margin-top: 2rem;
+}
+
+.news-list .news-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 100%;
+    padding: 2rem;
+    background-color: rgba(0, 0, 0, .5);
+    color: white;
+}
+</style>

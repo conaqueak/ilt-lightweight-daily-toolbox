@@ -13,9 +13,11 @@
 
 <script>
 import axios from 'axios';
+import NavigationView from './NavigationView.vue';
 
 export default {
     components: {
+        NavigationView
     },
     data() {
         return {

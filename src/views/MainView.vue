@@ -5,6 +5,7 @@
                 <NavigationView />
             </el-aside>
             <el-container class="page-right-side">
+                <NewsView v-if="this.$store.state.currentTab == 1" />
                 <el-footer class="footer">© 2023 IcedLemonTea. All Rights Reserved.</el-footer>
             </el-container>
         </el-container>
@@ -14,10 +15,12 @@
 <script>
 import axios from 'axios';
 import NavigationView from './NavigationView.vue';
+import NewsView from './NewsView.vue';
 
 export default {
     components: {
-        NavigationView
+        NavigationView,
+        NewsView
     },
     data() {
         return {

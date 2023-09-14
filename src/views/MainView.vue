@@ -8,6 +8,7 @@
                 <NewsView v-if="this.$store.state.currentTab == 1" />
                 <UUIDView v-if="this.$store.state.currentTab == 2" />
                 <RandomView v-if="this.$store.state.currentTab == 3" />
+                <UsefulView v-if="this.$store.state.currentTab == 4" />
                 <el-footer class="footer">© 2023 IcedLemonTea. All Rights Reserved.</el-footer>
             </el-container>
         </el-container>
@@ -20,13 +21,15 @@ import NavigationView from './NavigationView.vue';
 import NewsView from './NewsView.vue';
 import UUIDView from './UUIDView.vue';
 import RandomView from './RandomView.vue';
+import UsefulView from './UsefulView.vue';
 
 export default {
     components: {
         NavigationView,
         NewsView,
         UUIDView,
-        RandomView
+        RandomView,
+        UsefulView
     },
     data() {
         return {
